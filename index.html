@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Godly Communication for Couples - Bible Study</title>
+    <title>DGroup Presentations</title>
     <style>
         * {
             margin: 0;
@@ -21,375 +21,169 @@
             padding: 20px;
         }
         
-        .presentation-container {
+        .container {
             width: 100%;
-            max-width: 900px;
+            max-width: 800px;
             background: white;
             border-radius: 15px;
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
             overflow: hidden;
         }
         
-        .slide {
-            display: none;
-            padding: 60px 50px;
-            min-height: 600px;
-            background: white;
-            animation: fadeIn 0.5s ease-in;
-        }
-        
-        .slide.active {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-        
-        .slide h1 {
-            color: #667eea;
-            font-size: 42px;
-            margin-bottom: 40px;
-            border-bottom: 3px solid #667eea;
-            padding-bottom: 20px;
-        }
-        
-        .slide h2 {
-            color: #764ba2;
-            font-size: 36px;
-            margin-bottom: 35px;
-            border-bottom: 2px solid #764ba2;
-            padding-bottom: 15px;
-        }
-        
-        .subpoints {
-            list-style: none;
-        }
-        
-        .subpoints li {
-            font-size: 20px;
-            margin-bottom: 20px;
-            padding-left: 30px;
-            position: relative;
-            color: #333;
-            line-height: 1.6;
-        }
-        
-        .subpoints li:before {
-            content: "▸";
-            color: #667eea;
-            font-size: 24px;
-            position: absolute;
-            left: 0;
-        }
-        
-        .scripture {
-            background: #f0f0f0;
-            padding: 15px;
-            margin-top: 20px;
-            margin-bottom: 30px;
-            border-left: 4px solid #667eea;
-            font-style: italic;
-            color: #555;
-            font-size: clamp(14px, 3vw, 16px);
-        }
-        
-        .title-slide {
+        .header {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             text-align: center;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
+            padding: 40px 30px;
         }
         
-        .title-slide h1 {
-            color: white;
-            border: none;
-            font-size: clamp(32px, 10vw, 54px);
-            margin-bottom: 20px;
+        .header h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
         }
         
-        .title-slide p {
-            font-size: clamp(16px, 5vw, 24px);
-            margin-bottom: 30px;
-            opacity: 0.9;
-            padding: 0 15px;
-        }
-        
-        .controls {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 50px;
-            background: #f9f9f9;
-            border-top: 1px solid #e0e0e0;
-        }
-        
-        button {
-            background: #667eea;
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 16px;
-            transition: background 0.3s;
-        }
-        
-        button:hover {
-            background: #764ba2;
-        }
-        
-        button:disabled {
-            background: #ccc;
-            cursor: not-allowed;
-        }
-        
-        .slide-counter {
+        .header p {
             font-size: 18px;
+            opacity: 0.9;
+        }
+        
+        .presentations-list {
+            padding: 40px 30px;
+        }
+        
+        .presentation-item {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: block;
+            color: inherit;
+        }
+        
+        .presentation-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .presentation-title {
+            font-size: 24px;
             color: #667eea;
+            margin-bottom: 10px;
             font-weight: bold;
         }
         
-        .conclusion-slide {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+        .presentation-description {
+            font-size: 16px;
+            color: #6c757d;
+            line-height: 1.5;
         }
         
-        .conclusion-slide h1 {
-            color: white;
-            border-color: white;
+        .presentation-meta {
+            font-size: 14px;
+            color: #495057;
+            margin-top: 10px;
+            font-style: italic;
         }
         
-        .conclusion-slide p {
-            font-size: 18px;
-            line-height: 1.8;
-            margin-bottom: 20px;
+        .empty-state {
+            text-align: center;
+            padding: 60px 30px;
+            color: #6c757d;
         }
-
+        
+        .empty-state h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: #495057;
+        }
+        
+        .empty-state p {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
         /* Mobile Responsive Design */
         @media (max-width: 768px) {
-            .presentation-container {
+            .container {
                 border-radius: 10px;
+                margin: 10px;
             }
             
-            .slide {
-                padding: 40px 25px;
-                min-height: auto;
+            .header {
+                padding: 30px 20px;
             }
             
-            .slide h1 {
-                font-size: clamp(28px, 8vw, 42px);
-                margin-bottom: 25px;
+            .header h1 {
+                font-size: 32px;
             }
             
-            .controls {
-                padding: 15px 20px;
-                flex-wrap: wrap;
-                gap: 15px;
+            .header p {
+                font-size: 16px;
             }
             
-            button {
-                padding: 10px 15px;
+            .presentations-list {
+                padding: 30px 20px;
+            }
+            
+            .presentation-item {
+                padding: 20px;
+            }
+            
+            .presentation-title {
+                font-size: 20px;
+            }
+            
+            .presentation-description {
                 font-size: 14px;
-            }
-            
-            .slide-counter {
-                width: 100%;
-                text-align: center;
-                font-size: 14px;
-                order: 3;
-            }
-            
-            .subpoints li {
-                margin-bottom: 15px;
             }
         }
         
         @media (max-width: 480px) {
-            body {
-                padding: 10px;
+            .header h1 {
+                font-size: 28px;
             }
             
-            .presentation-container {
-                border-radius: 8px;
+            .presentation-item {
+                padding: 15px;
+                margin-bottom: 15px;
             }
             
-            .slide {
-                padding: 30px 15px;
-                min-height: 500px;
-            }
-            
-            .slide h2 {
-                font-size: clamp(20px, 6vw, 28px);
-                margin-bottom: 20px;
-                padding-bottom: 12px;
-            }
-            
-            .scripture {
-                padding: 12px;
-                margin-top: 15px;
-                margin-bottom: 20px;
-                font-size: clamp(12px, 3vw, 14px);
-            }
-            
-            .subpoints li {
-                font-size: clamp(14px, 4vw, 18px);
-                margin-bottom: 12px;
-                padding-left: 25px;
-            }
-            
-            button {
-                padding: 8px 12px;
-                font-size: 12px;
-            }
-            
-            .conclusion-slide p {
-                font-size: 16px;
+            .presentation-title {
+                font-size: 18px;
             }
         }
     </style>
 </head>
 <body>
-    <div class="presentation-container">
-        <div class="slide title-slide active">
-            <h1>Godly Communication for Couples</h1>
-            <p>A Bible Study on Building Stronger Marriage/relationships Through Christ-Centered Communication</p>
+    <div class="container">
+        <div class="header">
+            <h1>DGroup Presentations</h1>
+            <p>Bible Studies and Presentations for Discipleship Groups</p>
         </div>
-
-        <!-- Slide 1 -->
-        <div class="slide">
-            <h2>1. Understanding the Importance of Communication</h2>
-            <div class="scripture">James 1:19 - "Know this, my beloved brothers: let every person be quick to hear, slow to speak, slow to anger."</div>
-            <ul class="subpoints">
-                <li>Communication builds intimacy and deepens connection</li>
-                <li>Reflects Christ's love through patience and acceptance</li>
-                <li>Trust grows through honest vulnerability and openness</li>
-                <li>Clarity prevents misunderstandings that breed conflict</li>
-            </ul>
-        </div>
-
-        <!-- Slide 2 -->
-        <div class="slide">
-            <h2>2. The Role of Active Listening</h2>
-            <ul class="subpoints">
-                <li>True listening is sacrificial love—setting aside your agenda for your spouse/partner</li>
-                <li>Demonstrates that your spouse/partner's thoughts and feelings matter</li>
-                <li>Paraphrasing and clarifying questions show genuine care</li>
-                <li>Full presence and body language communicate respect and validation</li>
-            </ul>
-        </div>
-
-        <!-- Slide 3 -->
-        <div class="slide">
-            <h2>3. The Power of Words</h2>
-            <div class="scripture">Proverbs 18:21 - "Death and life are in the power of the tongue, and those who love it will eat its fruits."</div>
-            <ul class="subpoints">
-                <li>Words have lasting impact—harsh words plant hurt, affirming words plant security</li>
-                <li>Speak with intention; words cannot be fully taken back</li>
-                <li>Make specific affirmations a daily practice to uplift your spouse/partner</li>
-                <li>Honor your marriage/relationship by speaking positively about your spouse/partner to others</li>
-            </ul>
-        </div>
-
-        <!-- Slide 4 -->
-        <div class="slide">
-            <h2>4. Navigating Conflict with Grace</h2>
-            <div class="scripture">Ephesians 4:26-27 - "In your anger do not sin: Do not let the sun go down while you are still angry, and do not give the devil a foothold."</div>
-            <ul class="subpoints">
-                <li>Conflict is an opportunity for growth, not evil—choose love over being right</li>
-                <li>Understand your triggers and respond thoughtfully with humility</li>
-                <li>Choose the right time and place—avoid heated moments and distractions</li>
-                <li>Schedule dedicated time for difficult conversations to ensure readiness</li>
-            </ul>
-        </div>
-
-        <!-- Slide 5 -->
-        <div class="slide">
-            <h2>5. Steps to Resolve Conflicts God's Way</h2>
-            <ul class="subpoints">
-                <li>Regulate your emotions through prayer and self-control before speaking</li>
-                <li>Use "I" statements to express feelings honestly without accusation</li>
-                <li>Listen to understand your spouse/partner's perspective before defending yourself</li>
-                <li>Find common ground and seek win-win solutions where both feel heard</li>
-            </ul>
-        </div>
-
-        <!-- Slide 6 -->
-        <div class="slide">
-            <h2>6. Seeking Reconciliation</h2>
-            <div class="scripture">Colossians 3:13 - "Bearing with one another and, if one has a complaint against another, forgiving each other; as the Lord has forgiven you, so you also must forgive."</div>
-            <ul class="subpoints">
-                <li>Forgiveness is a choice and act of obedience, not dependent on feelings</li>
-                <li>True reconciliation aims to restore the relationship to wholeness</li>
-                <li>Trust is rebuilt through consistent, trustworthy actions over time</li>
-                <li>Celebrate restored connection and resist weaponizing past hurts</li>
-            </ul>
-        </div>
-
-        <!-- Slide 7 -->
-        <div class="slide">
-            <h2>7. The Role of Prayer in Communication</h2>
-            <div class="scripture">Philippians 4:6-7 - "Do not be anxious about anything, but in everything by prayer and supplication with thanksgiving let your requests be made known to God. And the peace of God, which surpasses all understanding, will guard your hearts and your minds in Christ Jesus."</div>
-            <ul class="subpoints">
-                <li>Pray together before difficult conversations to invite God's presence and wisdom</li>
-                <li>Pray specifically for your spouse/partner to soften your heart and build compassion</li>
-                <li>Keep a shared prayer journal to deepen intimacy and track God's faithfulness</li>
-                <li>Return to Scripture and prayer as lifelong practices for spiritual growth</li>
-            </ul>
-        </div>
-
-        <!-- Conclusion Slide -->
-        <div class="slide conclusion-slide">
-            <h1>Conclusion: Living Out Godly Communication</h1>
-            <p><strong>When couples listen actively, speak truthfully, navigate conflict with grace, and offer forgiveness freely, they display the gospel to each other and to a watching world.</strong></p>
-            <ul class="subpoints" style="color: white; margin-top: 30px;">
-                <li>Start with one or two principles immediately</li>
-                <li>Celebrate every step of progress together</li>
-                <li>Godly communication is a lifelong practice rooted in Christ's love</li>
-            </ul>
-        </div>
-
-        <div class="controls">
-            <button id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
-            <span class="slide-counter"><span id="currentSlide">1</span> / <span id="totalSlides">9</span></span>
-            <button id="nextBtn" onclick="changeSlide(1)">Next →</button>
+        
+        <div class="presentations-list">
+            <!-- Godly Communication Presentation -->
+            <a href="godly_communication.html" class="presentation-item">
+                <div class="presentation-title">Godly Communication for Couples</div>
+                <div class="presentation-description">
+                    A Bible Study on Building Stronger Marriage/Relationships Through Christ-Centered Communication
+                </div>
+                <div class="presentation-meta">
+                    Interactive presentation with 7 key principles and Scripture references
+                </div>
+            </a>
+            
+            <!-- Placeholder for future presentations -->
+            <div class="empty-state">
+                <h2>More Presentations Coming Soon</h2>
+                <p>Additional Bible studies and presentations will be added here as they become available.</p>
+            </div>
         </div>
     </div>
-
-    <script>
-        let currentSlide = 0;
-        const slides = document.querySelectorAll('.slide');
-        const totalSlides = slides.length;
-
-        function showSlide(n) {
-            slides[currentSlide].classList.remove('active');
-            currentSlide = (n + totalSlides) % totalSlides;
-            slides[currentSlide].classList.add('active');
-            
-            document.getElementById('currentSlide').textContent = currentSlide;
-            document.getElementById('prevBtn').disabled = currentSlide === 0;
-            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
-        }
-
-        function changeSlide(direction) {
-            showSlide(currentSlide + direction);
-        }
-
-        // Keyboard navigation
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowLeft' && currentSlide > 0) changeSlide(-1);
-            if (e.key === 'ArrowRight' && currentSlide < totalSlides - 1) changeSlide(1);
-        });
-
-        // Initialize
-        document.getElementById('totalSlides').textContent = totalSlides;
-        document.getElementById('prevBtn').disabled = true;
-    </script>
 </body>
 </html>

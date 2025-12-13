@@ -89,6 +89,9 @@
         .numbered-list {
             list-style: none;
             counter-reset: item;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px 40px;
         }
         
         .numbered-list li {
@@ -261,6 +264,10 @@
             
             .subpoints li, .numbered-list li {
                 margin-bottom: 15px;
+            }
+            
+            .numbered-list {
+                grid-template-columns: 1fr;
             }
         }
         

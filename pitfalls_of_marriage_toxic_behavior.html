@@ -86,15 +86,14 @@
             left: 0;
         }
         
-        .numbered-list {
+        .styled-list {
             list-style: none;
-            counter-reset: item;
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 20px 40px;
         }
         
-        .numbered-list li {
+        .styled-list li {
             font-size: clamp(19px, 5vw, 24px);
             margin-bottom: 18px;
             padding-left: 45px;
@@ -103,9 +102,8 @@
             line-height: 1.6;
         }
         
-        .numbered-list li:before {
-            content: counter(item) ".";
-            counter-increment: item;
+        .styled-list li:before {
+            content: "•";
             color: #667eea;
             font-weight: bold;
             position: absolute;
@@ -262,11 +260,11 @@
                 padding: 8px 16px;
             }
             
-            .subpoints li, .numbered-list li {
+            .subpoints li, .styled-list li {
                 margin-bottom: 15px;
             }
             
-            .numbered-list {
+            .styled-list {
                 grid-template-columns: 1fr;
             }
         }
@@ -367,7 +365,7 @@
         <!-- Slide 4: Examples -->
         <div class="slide">
             <h2>Examples of Toxic Behaviors</h2>
-            <ol class="numbered-list">
+            <ul class="styled-list">
                 <li>Controlling</li>
                 <li>Know-it-all</li>
                 <li>"No" all</li>
@@ -380,7 +378,7 @@
                 <li>Critical, pessimistic</li>
                 <li>Manipulative, gas-lighting</li>
                 <li>Self-righteous</li>
-            </ol>
+            </ul>
         </div>
 
         <!-- Slide 5: Love Your Enemies -->
